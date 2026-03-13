@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Login — Model Of COP Platform">
+    <title>Login — Model Of COP</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+    <style>
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .login-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 12px;
+            background: rgba(15, 35, 24, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(82, 184, 122, 0.35);
+            color: #e8f5ec;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(82, 184, 122, 0.1);
+            margin-bottom: 24px;
+        }
+
+        .login-back:hover {
+            background: rgba(82, 184, 122, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(82, 184, 122, 0.2);
+            border-color: rgba(82, 184, 122, 0.6);
+            text-decoration: none;
+        }
+
+        .login-card {
+            background: rgba(15, 35, 24, 0.7);
+            border: 1px solid rgba(82, 184, 122, 0.2);
+            border-radius: 20px;
+            padding: 40px 32px;
+            backdrop-filter: blur(16px);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-header .login-logo {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .login-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #e8f5ec;
+            margin-bottom: 4px;
+        }
+
+        .login-header p {
+            font-size: 0.8125rem;
+            color: #5f8472;
+        }
+
+        .login-card .form-group {
+            margin-bottom: 20px;
+        }
+
+        .login-card .form-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #9cb8a8;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .login-card .form-input,
+        .login-card .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.9375rem;
+            background: rgba(10, 25, 18, 0.6);
+            border: 1px solid rgba(82, 184, 122, 0.2);
+            color: #e8f5ec;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .login-card .form-input:focus,
+        .login-card .form-select:focus {
+            border-color: rgba(82, 184, 122, 0.5);
+        }
+
+        .login-card .form-input::placeholder {
+            color: #5f8472;
+        }
+
+        .login-error {
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.8125rem;
+            color: #f87171;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .login-error.visible {
+            display: block;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #2a5a3f, #3d8a5f);
+            border: 1px solid rgba(82, 184, 122, 0.4);
+            color: #e8f5ec;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .login-btn:hover {
+            box-shadow: 0 4px 20px rgba(82, 184, 122, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .role-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .role-option {
+            padding: 10px 12px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            background: rgba(10, 25, 18, 0.5);
+            border: 1px solid rgba(82, 184, 122, 0.15);
+            color: #9cb8a8;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .role-option:hover {
+            border-color: rgba(82, 184, 122, 0.3);
+        }
+
+        .role-option.active {
+            background: rgba(82, 184, 122, 0.15);
+            border-color: rgba(82, 184, 122, 0.4);
+            color: #e8f5ec;
+        }
+
+        .role-option .role-icon {
+            font-size: 1.25rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-grid"></div>
+    <div class="login-page">
+        <div class="login-container">
+            <a href="/" class="login-back">🌿 Back to Home</a>
+
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="login-logo">🌿</div>
+                    <h1>Model Of COP</h1>
+                    <p>Login to the Paperless COP Platform</p>
+                </div>
+
+                <div class="role-selector" id="role-selector">
+                    <div class="role-option active" data-role="delegate" onclick="selectRole(this)">
+                        <span class="role-icon">🎤</span> Delegate
+                    </div>
+                    <div class="role-option" data-role="chair" onclick="selectRole(this)">
+                        <span class="role-icon">🪑</span> Chair
+                    </div>
+                    <div class="role-option" data-role="manager" onclick="selectRole(this)">
+                        <span class="role-icon">📋</span> Manager
+                    </div>
+                    <div class="role-option" data-role="admin" onclick="selectRole(this)">
+                        <span class="role-icon">🔧</span> Admin
+                    </div>
+                </div>
+
+                <form id="login-form">
+                    <div class="form-group">
+                        <label class="form-label">Country / Name</label>
+                        <input type="text" class="form-input" id="login-country" placeholder="e.g. Uzbekistan" required
+                            autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">PIN / Password</label>
+                        <input type="password" class="form-input" id="login-pin" placeholder="4-digit PIN" required
+                            maxlength="8" autocomplete="off">
+                    </div>
+                    <div id="login-error" class="login-error"></div>
+                    <button type="submit" class="login-btn" id="login-btn">🔓 Login</button>
+                </form>
+
+
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        // If already logged in, redirect
+        if (Auth.isLoggedIn()) { window.location.href = Auth.getDashboard(); }
+
+        function selectRole(el) {
+            document.querySelectorAll('.role-option').forEach(o => o.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const errEl = document.getElementById('login-error');
+            const btn = document.getElementById('login-btn');
+            errEl.classList.remove('visible');
+
+            const country = document.getElementById('login-country').value.trim();
+            const pin = document.getElementById('login-pin').value.trim();
+            if (!country || !pin) { errEl.textContent = 'Please enter both fields.'; errEl.classList.add('visible'); return; }
+
+            btn.disabled = true; btn.textContent = '⏳ Logging in...';
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ country, pin }),
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    errEl.textContent = data.error || 'Login failed.';
+                    errEl.classList.add('visible');
+                    btn.disabled = false; btn.textContent = '🔓 Login';
+                    return;
+                }
+                Auth.setSession(data.token, data.user);
+                window.location.href = data.dashboard || Auth.getDashboard();
+            } catch (err) {
+                errEl.textContent = 'Connection error.';
+                errEl.classList.add('visible');
+                btn.disabled = false; btn.textContent = '🔓 Login';
+            }
+        });
+    </script>
+</body>
+
+</html>

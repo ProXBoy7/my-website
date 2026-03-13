@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Manager Dashboard — Paperless COP Platform Bird's Eye View">
+    <title>Manager — Model Of COP v4</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+</head>
+
+<body>
+    <div class="bg-grid"></div>
+    <div class="page-wrapper">
+
+        <header class="header">
+            <div class="header-inner">
+                <div class="header-brand">
+                    <span class="header-logo">📋</span>
+                    <div>
+                        <div class="header-title">Model Of COP</div>
+                        <div class="header-subtitle">Manager Dashboard</div>
+                    </div>
+                </div>
+                <div class="header-user">
+                    <span class="header-flag" id="header-flag">📋</span>
+                    <div>
+                        <div class="header-country" id="header-country">Manager</div>
+                        <div class="header-role" id="header-role">Staff</div>
+                    </div>
+                    <button class="btn btn-sm btn-secondary" id="btn-logout" title="Logout">↩️</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- BROADCAST BANNER -->
+        <div class="broadcast-banner hidden" id="broadcast-banner">
+            <div class="broadcast-scroll"><span id="broadcast-text"></span></div>
+        </div>
+
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="overview">
+                <span class="tab-icon">🌐</span><span>Overview</span>
+            </button>
+            <button class="tab-btn" data-tab="broadcast">
+                <span class="tab-icon">📢</span><span>Broadcast</span>
+            </button>
+            <button class="tab-btn" data-tab="support">
+                <span class="tab-icon">🛠️</span><span>Support</span>
+            </button>
+            <button class="tab-btn" data-tab="media">
+                <span class="tab-icon">📸</span><span>Media</span>
+            </button>
+            <button class="tab-btn" data-tab="statistics">
+                <span class="tab-icon">📊</span><span>Statistics</span>
+            </button>
+            <button class="tab-btn" data-tab="awards">
+                <span class="tab-icon">🏆</span><span>Awards</span>
+            </button>
+            <button class="tab-btn" data-tab="applications">
+                <span class="tab-icon">📝</span><span>Applications</span>
+            </button>
+            <button class="tab-btn" data-tab="website" id="tab-btn-website" style="display:none;">
+                <span class="tab-icon">🌐</span><span>Website</span>
+            </button>
+        </nav>
+
+        <main class="container">
+
+            <!-- OVERVIEW TAB (Bird's Eye View) -->
+            <section class="tab-content active" id="tab-overview">
+                <div class="section-header">
+                    <h2 class="section-title">🌐 5-Committee Overview</h2>
+                </div>
+                <div class="committee-grid" id="committee-grid">
+                    <div class="spinner"></div>
+                </div>
+            </section>
+
+            <!-- BROADCAST TAB -->
+            <section class="tab-content" id="tab-broadcast">
+                <div class="section-header">
+                    <h2 class="section-title">📢 Broadcast to All Screens</h2>
+                </div>
+                <div class="glass-card-static p-lg mb-lg">
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <input type="text" class="form-input" id="broadcast-input"
+                            placeholder="e.g. '10 minutes to lunch break'" maxlength="200">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Priority</label>
+                        <select class="form-select" id="broadcast-priority">
+                            <option value="normal">Normal</option>
+                            <option value="urgent">Urgent</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="btn-send-broadcast">📢 Send Broadcast</button>
+                </div>
+                <h3 class="mb-md">Active Broadcasts</h3>
+                <div id="broadcast-list"></div>
+            </section>
+
+            <!-- SUPPORT TICKETS TAB -->
+            <section class="tab-content" id="tab-support">
+                <div class="section-header">
+                    <h2 class="section-title">🛠️ Support Tickets</h2>
+                    <span class="badge badge-amber" id="ticket-count">0 open</span>
+                </div>
+                <div id="ticket-list">
+                    <div class="spinner"></div>
+                </div>
+            </section>
+
+            <!-- MEDIA TAB -->
+            <section class="tab-content" id="tab-media">
+                <div class="section-header">
+                    <h2 class="section-title">📸 Media Hub — Key Moments</h2>
+                    <button class="btn btn-primary btn-sm" id="btn-new-moment">+ Post Moment</button>
+                </div>
+                <div id="media-list"></div>
+            </section>
+
+            <!-- STATISTICS TAB -->
+            <section class="tab-content" id="tab-statistics">
+                <div class="section-header">
+                    <h2 class="section-title">📊 Delegate Statistics</h2>
+                </div>
+                <div id="stats-table-wrap">
+                    <div class="spinner"></div>
+                </div>
+            </section>
+
+            <!-- AWARDS TAB -->
+            <section class="tab-content" id="tab-awards">
+                <div class="section-header">
+                    <h2 class="section-title">🏆 Awards Management</h2>
+                    <button class="btn btn-amber btn-sm" id="btn-new-award-mgr">+ New Award</button>
+                </div>
+                <div id="awards-list">
+                    <div class="spinner"></div>
+                </div>
+            </section>
+
+            <!-- APPLICATIONS TAB -->
+            <section class="tab-content" id="tab-applications">
+                <div class="section-header">
+                    <h2 class="section-title">📝 Application Management</h2>
+                    <span class="badge badge-green" id="app-count">0 total</span>
+                </div>
+
+                <!-- Capacity Bar -->
+                <div class="glass-card-static p-lg mb-lg">
+                    <div class="flex-between mb-sm">
+                        <strong style="font-size:0.875rem;color:#e8f5ec;">📊 Capacity</strong>
+                        <span id="app-capacity-text" style="font-size:0.8125rem;color:#52b87a;">0 / 100</span>
+                    </div>
+                    <div class="timer-bar-wrapper">
+                        <div class="timer-bar" id="app-capacity-bar" style="width:0%"></div>
+                    </div>
+                    <div class="grid-2 mt-md" style="font-size:0.75rem;">
+                        <div>Pending: <strong id="app-pending">0</strong></div>
+                        <div>Approved: <strong id="app-approved">0</strong></div>
+                    </div>
+                </div>
+
+                <!-- Committee Seat Availability -->
+                <h4 class="mb-sm" style="color:#52b87a;font-size:0.8125rem;">🪑 Committee Seats Available</h4>
+                <div id="committee-seats"
+                    style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:24px;">
+                    <div class="spinner"></div>
+                </div>
+
+                <!-- Filter -->
+                <div class="flex gap-sm mb-lg">
+                    <select class="form-select" id="app-filter" style="max-width:200px;">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                    <button class="btn btn-sm btn-secondary" id="btn-dietary-view">🍽️ Catering View</button>
+                </div>
+
+                <!-- Dietary Modal inline -->
+                <div id="dietary-breakdown" class="glass-card-static p-lg mb-lg" style="display:none;">
+                    <h4>🍽️ Dietary Breakdown</h4>
+                    <div id="dietary-list" class="mt-md"></div>
+                </div>
+
+                <!-- Applications Table -->
+                <div class="stats-table-container">
+                    <table class="stats-table" id="app-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Grade</th>
+                                <th>Role</th>
+                                <th>Telegram</th>
+                                <th>Attendance</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="app-tbody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Members Section -->
+                <h3 class="mt-lg mb-md" style="color:#e8f5ec;">👥 Accepted Members</h3>
+
+                <h4 class="mb-sm" style="color:#52b87a;font-size:0.8125rem;">🎤 Delegates</h4>
+                <div class="stats-table-container mb-lg">
+                    <table class="stats-table">
+                        <thead id="delegates-thead">
+                            <tr>
+                                <th>Full Name</th>
+                                <th>Committee</th>
+                                <th>Country</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="delegates-tbody">
+                            <tr>
+                                <td colspan="4" class="text-muted" style="text-align:center;padding:16px;">No delegates
+                                    yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4 class="mb-sm" style="color:#52b87a;font-size:0.8125rem;">🪑 Chairs & Co-Chairs</h4>
+                <div class="stats-table-container mb-lg">
+                    <table class="stats-table">
+                        <thead id="chairs-thead">
+                            <tr>
+                                <th>Full Name</th>
+                                <th>Committee</th>
+                                <th>Role</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="chairs-tbody">
+                            <tr>
+                                <td colspan="4" class="text-muted" style="text-align:center;padding:16px;">No chairs
+                                    yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- WEBSITE CONTENT TAB (Main Admin only) -->
+            <section class="tab-content" id="tab-website">
+                <div class="section-header">
+                    <h2 class="section-title">🌐 Website Content Manager</h2>
+                </div>
+                <form id="wc-settings-form" style="max-width:640px;">
+                    <div class="glass-card-static p-lg mb-lg">
+                        <h4 style="margin-bottom:16px;color:#52b87a;">Hero Section</h4>
+                        <div class="form-group"><label class="form-label">Hero Title HTML</label><input type="text"
+                                class="form-input" id="wc-hero-title"
+                                placeholder="Model Of &lt;span&gt;COP&lt;/span&gt;"></div>
+                        <div class="form-group"><label class="form-label">Hero Subtitle</label><input type="text"
+                                class="form-input" id="wc-hero-subtitle" placeholder="IT Innovations..."></div>
+                        <div class="form-group"><label class="form-label">Venue Text</label><input type="text"
+                                class="form-input" id="wc-hero-venue" placeholder="📍 School &bull; Date"></div>
+                        <div class="form-group"><label class="form-label">Event Date (ISO)</label><input type="text"
+                                class="form-input" id="wc-event-date" placeholder="2026-03-28T09:00:00+05:00"></div>
+                    </div>
+                    <div class="glass-card-static p-lg mb-lg">
+                        <h4 style="margin-bottom:16px;color:#52b87a;">About Section</h4>
+                        <div class="form-group"><label class="form-label">About Text (HTML)</label><textarea
+                                class="form-textarea" id="wc-about-text" rows="6"></textarea></div>
+                    </div>
+                    <div class="glass-card-static p-lg mb-lg">
+                        <h4 style="margin-bottom:16px;color:#52b87a;">Registration</h4>
+                        <div class="form-group flex-between"><label class="form-label">Registration Open?</label><input
+                                type="checkbox" id="wc-reg-open" style="width:20px;height:20px;"></div>
+                        <div class="form-group"><label class="form-label">Max Delegates</label><input type="number"
+                                class="form-input" id="wc-reg-limit" value="125"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">💾 Save Website Settings</button>
+                </form>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- POST MOMENT MODAL -->
+    <div class="modal-overlay" id="modal-moment">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>📸 Post Key Moment</h3><button class="modal-close" onclick="closeModal('modal-moment')">✕</button>
+            </div>
+            <form id="moment-form" class="login-form">
+                <div class="form-group"><label class="form-label">Title</label><input type="text" class="form-input"
+                        id="moment-title" required></div>
+                <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea"
+                        id="moment-content" rows="3"></textarea></div>
+                <div class="form-group"><label class="form-label">Link (optional)</label><input type="text"
+                        class="form-input" id="moment-link" placeholder="https://..."></div>
+                <button type="submit" class="btn btn-primary btn-block">Publish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- AWARD MODAL -->
+    <div class="modal-overlay" id="modal-award-mgr">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>🏆 New Award</h3><button class="modal-close" onclick="closeModal('modal-award-mgr')">✕</button>
+            </div>
+            <form id="award-form-mgr" class="login-form">
+                <div class="form-group">
+                    <label class="form-label">Role *</label>
+                    <select class="form-select" id="award-role-mgr" required>
+                        <option value="delegate">Delegate</option>
+                        <option value="chair">Chair/Co-Chair</option>
+                    </select>
+                </div>
+                <div class="form-group" id="award-category-group-mgr">
+                    <label class="form-label">Category *</label>
+                    <select class="form-select" id="award-cat-mgr">
+                        <option value="Best Delegate">Best Delegate</option>
+                        <option value="Best Eco-Solution">Best Eco-Solution</option>
+                        <option value="Best Position Paper">Best Position Paper</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Committee *</label>
+                    <select class="form-select" id="award-committee-mgr" required>
+                        <option value="">— Select Committee —</option>
+                        <option value="Global Warming">🔥 Global Warming</option>
+                        <option value="Water Issues">💧 Water Issues</option>
+                        <option value="Deforestation">🌳 Deforestation</option>
+                        <option value="Air Pollution">🏭 Air Pollution</option>
+                        <option value="Soil Pollution">🌾 Soil Pollution</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" id="award-winner-label-mgr">Winner Country *</label>
+                    <select class="form-select" id="award-winner-mgr" required>
+                        <option value="">— Select Winner —</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="award-name-mgr" readonly
+                        style="background:rgba(255,255,255,0.05);color:#9cb8a8;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Notes (Optional)</label>
+                    <input type="text" class="form-input" id="award-notes-mgr" placeholder="Recognition notes">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Certificate (Optional)</label>
+                    <input type="file" class="form-input" id="award-certificate-mgr" accept="image/*,application/pdf"
+                        style="padding:8px;">
+                </div>
+                <button type="submit" class="btn btn-amber btn-block">Create Award</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- APPROVE MODAL -->
+    <div class="modal-overlay" id="modal-approve">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>✅ Approve & Assign</h3>
+                <button class="modal-close" onclick="closeModal('modal-approve')">✕</button>
+            </div>
+            <div class="login-form">
+                <p id="approve-name" style="font-size:0.875rem;color:#e8f5ec;margin-bottom:16px;"></p>
+                <div class="form-group">
+                    <label class="form-label">Assign Committee *</label>
+                    <select class="form-select" id="approve-committee">
+                        <option value="Global Warming">🔥 Global Warming</option>
+                        <option value="Water Issues">💧 Water Issues</option>
+                        <option value="Deforestation">🌳 Deforestation</option>
+                        <option value="Air Pollution">🏭 Air Pollution</option>
+                        <option value="Soil Pollution">🌾 Soil Pollution</option>
+                    </select>
+                </div>
+                <!-- Chair role select (shown only for chair applicants) -->
+                <div class="form-group" id="chair-role-group" style="display:none;">
+                    <label class="form-label">Assign Role *</label>
+                    <select class="form-select" id="approve-chair-role">
+                        <option value="CHAIR">🪑 Chair</option>
+                        <option value="CO_CHAIR">🪑 Co-Chair</option>
+                    </select>
+                </div>
+                <!-- Country field (shown only for delegate applicants) -->
+                <div class="form-group" id="country-group">
+                    <label class="form-label">Country / Org Name <span style="color:#9cb8a8;font-size:0.75rem;">(leave
+                            blank to use applicant's name)</span></label>
+                    <input type="text" class="form-input" id="approve-country" placeholder="e.g. Japan">
+                </div>
+                <button class="btn btn-primary btn-block" id="btn-confirm-approve">✅ Approve & Create Account</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- APPLICATION DETAIL MODAL -->
+    <div class="modal-overlay" id="modal-app-detail">
+        <div class="modal" style="max-width:600px;max-height:80vh;overflow-y:auto;">
+            <div class="modal-header">
+                <h3>📄 Application Details</h3>
+                <button class="modal-close" onclick="closeModal('modal-app-detail')">✕</button>
+            </div>
+            <div id="app-detail-content" class="login-form" style="font-size:0.8125rem;"></div>
+        </div>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/manager.js"></script>
+</body>
+
+</html>

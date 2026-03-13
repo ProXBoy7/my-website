@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Apply — Model Of COP Simulation Registration">
+    <title>Apply — Model Of COP</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+    <style>
+        .apply-page {
+            min-height: 100vh;
+            padding: 32px 16px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .apply-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 24px;
+        }
+
+        .apply-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #e8f5ec;
+        }
+
+        .apply-header p {
+            color: #9cb8a8;
+            font-size: 0.875rem;
+            margin-top: 8px;
+        }
+
+        .glass-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 12px;
+            background: rgba(15, 35, 24, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(82, 184, 122, 0.35);
+            color: #e8f5ec;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(82, 184, 122, 0.1);
+        }
+
+        .glass-home-btn:hover {
+            background: rgba(82, 184, 122, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(82, 184, 122, 0.2);
+            border-color: rgba(82, 184, 122, 0.6);
+        }
+
+        .apply-layout {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        @media (max-width: 768px) {
+            .apply-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Sidebar */
+        .apply-sidebar {
+            position: sticky;
+            top: 24px;
+        }
+
+        .sidebar-card {
+            background: rgba(15, 35, 24, 0.7);
+            border: 1px solid rgba(82, 184, 122, 0.2);
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(12px);
+        }
+
+        .sidebar-card h3 {
+            color: #e8f5ec;
+            font-size: 1rem;
+            margin-bottom: 16px;
+        }
+
+        .sidebar-committee {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(82, 184, 122, 0.08);
+            font-size: 0.8125rem;
+            color: #9cb8a8;
+        }
+
+        .sidebar-committee:last-child {
+            border-bottom: none;
+        }
+
+        .sidebar-committee .sc-icon {
+            font-size: 1.25rem;
+        }
+
+        .sidebar-committee strong {
+            color: #e8f5ec;
+            display: block;
+            font-size: 0.8125rem;
+        }
+
+        .sidebar-committee span {
+            font-size: 0.6875rem;
+            color: #5f8472;
+        }
+
+        /* Steps */
+        .step-progress {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 24px;
+        }
+
+        .step-dot {
+            flex: 1;
+            height: 4px;
+            border-radius: 4px;
+            background: rgba(82, 184, 122, 0.15);
+            transition: all 0.3s;
+        }
+
+        .step-dot.active {
+            background: #52b87a;
+        }
+
+        .step-dot.done {
+            background: #3d8a5f;
+        }
+
+        .step-label {
+            font-size: 0.625rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #52b87a;
+            margin-bottom: 8px;
+        }
+
+        .step-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #e8f5ec;
+            margin-bottom: 20px;
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 500px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #9cb8a8;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .form-hint {
+            font-size: 0.6875rem;
+            color: #5f8472;
+            margin-top: 4px;
+        }
+
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 0.8125rem;
+            color: #9cb8a8;
+            cursor: pointer;
+        }
+
+        .form-check input[type="checkbox"],
+        .form-check input[type="radio"] {
+            accent-color: #52b87a;
+        }
+
+        /* Warnings */
+        .warning-box {
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 0.8125rem;
+            color: #fbbf24;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .warning-box.visible {
+            display: block;
+        }
+
+        .age-error {
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 0.8125rem;
+            color: #f87171;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .age-error.visible {
+            display: block;
+        }
+
+        /* Committee Preferences */
+        .pref-matrix {
+            margin-bottom: 16px;
+        }
+
+        .pref-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(82, 184, 122, 0.08);
+        }
+
+        .pref-label {
+            flex: 1;
+            font-size: 0.8125rem;
+            color: #e8f5ec;
+        }
+
+        .pref-stars {
+            display: flex;
+            gap: 4px;
+        }
+
+        .pref-stars button {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            border: 1px solid rgba(82, 184, 122, 0.2);
+            background: rgba(15, 35, 24, 0.5);
+            color: #5f8472;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-weight: 600;
+        }
+
+        .pref-stars button.selected {
+            background: rgba(82, 184, 122, 0.2);
+            color: #4ade80;
+            border-color: rgba(82, 184, 122, 0.4);
+        }
+
+        .pref-stars button:hover {
+            border-color: rgba(82, 184, 122, 0.4);
+        }
+
+        .step-nav {
+            display: flex;
+            gap: 12px;
+            justify-content: space-between;
+            margin-top: 24px;
+        }
+
+        .success-screen {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(15, 35, 24, 0.6);
+            border-radius: 20px;
+            border: 1px solid rgba(82, 184, 122, 0.2);
+        }
+
+        .success-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .success-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #e8f5ec;
+            margin-bottom: 8px;
+        }
+
+        .success-msg {
+            font-size: 0.875rem;
+            color: #9cb8a8;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-grid"></div>
+    <div class="apply-page">
+        <a href="/" class="glass-home-btn" style="margin-bottom:20px;">← Back to Home</a>
+
+        <div class="apply-header">
+            <h1>📝 Model Of COP — Application</h1>
+            <p>Fill out this form to secure your spot. Limited to 100 delegates.</p>
+        </div>
+
+        <div class="apply-layout">
+            <!-- LEFT SIDEBAR -->
+            <aside class="apply-sidebar">
+                <div class="sidebar-card">
+                    <h3>🌍 Tanlov Yo'nalishlari</h3>
+                    <div class="sidebar-committee">
+                        <span class="sc-icon">🔥</span>
+                        <div><strong>C1: Global Warming</strong><span>Emissions, Sea Levels</span></div>
+                    </div>
+                    <div class="sidebar-committee">
+                        <span class="sc-icon">💧</span>
+                        <div><strong>C2: Water Issues</strong><span>Scarcity, Rivers</span></div>
+                    </div>
+                    <div class="sidebar-committee">
+                        <span class="sc-icon">🌳</span>
+                        <div><strong>C3: Deforestation</strong><span>Timber, Bio-diversity</span></div>
+                    </div>
+                    <div class="sidebar-committee">
+                        <span class="sc-icon">🏭</span>
+                        <div><strong>C4: Air Pollution</strong><span>Smog, Clean Energy</span></div>
+                    </div>
+                    <div class="sidebar-committee">
+                        <span class="sc-icon">🌾</span>
+                        <div><strong>C5: Soil Pollution</strong><span>Agriculture, Mining</span></div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card" style="margin-top:16px;">
+                    <h3>📋 Event Details</h3>
+                    <p style="font-size:0.75rem;color:#9cb8a8;line-height:1.6;">
+                        <strong style="color:#e8f5ec;">Date:</strong> March 28, 2026<br>
+                        <strong style="color:#e8f5ec;">Time:</strong> 09:00 – 18:00<br>
+                        <strong style="color:#e8f5ec;">Venue:</strong> M. al-Khwarizmi IT School<br>
+                        <strong style="color:#e8f5ec;">Includes:</strong> Working Lunch & Coffee
+                    </p>
+                </div>
+            </aside>
+
+            <!-- RIGHT FORM -->
+            <div>
+                <div class="glass-card" style="padding:32px;">
+                    <!-- Step Progress -->
+                    <div class="step-progress" id="step-progress">
+                        <div class="step-dot active" data-step="1"></div>
+                        <div class="step-dot" data-step="2"></div>
+                        <div class="step-dot" data-step="3"></div>
+                        <div class="step-dot" data-step="4"></div>
+                    </div>
+
+                    <form id="apply-form" novalidate>
+                        <!-- STEP 1: Personal Info -->
+                        <div class="form-step active" id="step-1">
+                            <div class="step-label">STEP 01</div>
+                            <div class="step-title">Personal Information</div>
+
+                            <div class="form-group">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" class="form-input" id="f-name" required placeholder="Your full name">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Grade / Class / Section *</label>
+                                    <input type="text" class="form-input" id="f-grade" required placeholder="e.g. 10-A">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Date of Birth *</label>
+                                    <input type="date" class="form-input" id="f-dob" required>
+                                </div>
+                            </div>
+
+                            <div id="age-error" class="age-error">
+                                🚫 This event is restricted to students aged 18 and under.
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Email Address *</label>
+                                <input type="email" class="form-input" id="f-email" required
+                                    placeholder="your.email@example.com">
+                                <div class="form-hint">Used for Paperless COP platform onboarding</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Telegram Username / Phone *</label>
+                                <input type="text" class="form-input" id="f-telegram" required
+                                    placeholder="@username or +998...">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Dietary Restrictions / Allergies</label>
+                                <div class="form-check"><label><input type="radio" name="dietary" value="None" checked>
+                                        None</label></div>
+                                <div class="form-check"><label><input type="radio" name="dietary" value="Vegetarian">
+                                        Vegetarian</label></div>
+                                <div class="form-check"><label><input type="radio" name="dietary" value="Vegan">
+                                        Vegan</label></div>
+                                <div class="form-check"><label><input type="radio" name="dietary" value="Gluten-Free">
+                                        Gluten-Free</label></div>
+                                <div class="form-check"><label><input type="radio" name="dietary" value="Other">
+                                        Other</label></div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Are you in Tashkent?</label>
+                                    <select class="form-select" id="f-tashkent">
+                                        <option value="1">Yes</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Can you attend March 28th?</label>
+                                    <select class="form-select" id="f-attendance">
+                                        <option value="100%">100%</option>
+                                        <option value="High Probability">High Probability</option>
+                                        <option value="Low Probability">Low Probability</option>
+                                        <option value="Don't Know">Don't Know</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="tashkent-warning" class="warning-box">
+                                ⚠️ Note: Transportation and accommodation fees are not provided (Self-funded).
+                            </div>
+
+                            <div class="step-nav">
+                                <div></div>
+                                <button type="button" class="btn btn-primary" onclick="nextStep(2)">Next →</button>
+                            </div>
+                        </div>
+
+                        <!-- STEP 2: Role Selection -->
+                        <div class="form-step" id="step-2">
+                            <div class="step-label">STEP 02</div>
+                            <div class="step-title">Role Selection</div>
+
+                            <div class="form-group">
+                                <label class="form-label">I am applying to be a:</label>
+                                <div class="form-check"
+                                    style="padding:12px;background:rgba(82,184,122,0.05);border-radius:10px;margin-bottom:8px;">
+                                    <label style="display:flex;gap:10px;align-items:flex-start;">
+                                        <input type="radio" name="role_type" value="delegate" checked>
+                                        <div>
+                                            <strong style="color:#e8f5ec;">🎤 Delegate</strong>
+                                            <div style="font-size:0.75rem;color:#5f8472;margin-top:4px;">Represent a
+                                                country, debate, and draft tech-driven climate resolutions.</div>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="form-check"
+                                    style="padding:12px;background:rgba(82,184,122,0.05);border-radius:10px;">
+                                    <label style="display:flex;gap:10px;align-items:flex-start;">
+                                        <input type="radio" name="role_type" value="chair">
+                                        <div>
+                                            <strong style="color:#e8f5ec;">🪑 Chair / Moderator</strong>
+                                            <div style="font-size:0.75rem;color:#5f8472;margin-top:4px;">Lead a
+                                                committee, guide Mutirão sessions, and enforce rules of procedure.</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="step-nav">
+                                <button type="button" class="btn btn-secondary" onclick="prevStep(1)">← Back</button>
+                                <button type="button" class="btn btn-primary" onclick="nextStep(3)">Next →</button>
+                            </div>
+                        </div>
+
+                        <!-- STEP 3: Experience (conditional) -->
+                        <div class="form-step" id="step-3">
+                            <div class="step-label">STEP 03</div>
+                            <div class="step-title" id="step3-title">Delegate Experience</div>
+
+                            <!-- Delegate fields -->
+                            <div id="delegate-fields">
+                                <div class="form-group">
+                                    <label class="form-label">Country / Organization Preferences</label>
+                                    <textarea class="form-textarea" id="f-preferences" rows="3"
+                                        placeholder="List your top 3: e.g. 1. Japan, 2. Brazil, 3. UNEP"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Previous Experience</label>
+                                    <select class="form-select" id="f-experience">
+                                        <option value="None">No, this is my first time! (Beginners welcome!)</option>
+                                        <option value="Some">Yes, I have done it once or twice.</option>
+                                        <option value="Experienced">Yes, I am highly experienced.</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Tech & Climate Skills (Optional)</label>
+                                    <textarea class="form-textarea" id="f-techskills" rows="3"
+                                        placeholder="Programming, data analysis, app design, etc."></textarea>
+                                    <div class="form-hint">Since our theme is IT innovations, share any relevant tech
+                                        skills</div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Why do you want to represent this country? *</label>
+                                    <textarea class="form-textarea" id="f-motivation-country" rows="3"
+                                        placeholder="Explain your motivation for representing your chosen country..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Why do you want to attend this COP? *</label>
+                                    <textarea class="form-textarea" id="f-motivation-cop" rows="3"
+                                        placeholder="Tell us what inspires you to participate..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Chair fields -->
+                            <div id="chair-fields" style="display:none;">
+                                <div class="form-group">
+                                    <label class="form-label">Previous Chairing / Debate Experience *</label>
+                                    <textarea class="form-textarea" id="f-chair-exp" rows="4"
+                                        placeholder="Detail your past experience..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Motivation *</label>
+                                    <textarea class="form-textarea" id="f-chair-motivation" rows="4"
+                                        placeholder="Why do you want to chair this theme?"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="step-nav">
+                                <button type="button" class="btn btn-secondary" onclick="prevStep(2)">← Back</button>
+                                <button type="button" class="btn btn-primary" onclick="nextStep(4)">Next →</button>
+                            </div>
+                        </div>
+
+                        <!-- STEP 4: Committee Preferences + Submit -->
+                        <div class="form-step" id="step-4">
+                            <div class="step-label">STEP 04</div>
+                            <div class="step-title">Committee Preferences & Submission</div>
+
+                            <div class="form-group">
+                                <label class="form-label">Rate each committee (1 = Least, 5 = Highest Interest)</label>
+                                <div class="pref-matrix" id="pref-matrix"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Event Commitment</label>
+                                <div class="form-check">
+                                    <label><input type="checkbox" id="f-commitment"> I confirm I can attend the full
+                                        event from 09:00 to 18:00.</label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Questions for the Organizing Committee (Optional)</label>
+                                <textarea class="form-textarea" id="f-questions" rows="3"
+                                    placeholder="Any questions?"></textarea>
+                            </div>
+
+                            <div id="submit-error" class="age-error" style="display:none;"></div>
+
+                            <div class="step-nav">
+                                <button type="button" class="btn btn-secondary" onclick="prevStep(3)">← Back</button>
+                                <button type="submit" class="btn btn-primary" id="btn-submit">📝 Submit
+                                    Application</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Success -->
+                    <div id="success-screen" class="success-screen" style="display:none;">
+                        <div class="success-icon">✅</div>
+                        <div class="success-title">Arizangiz qabul qilindi!</div>
+                        <div class="success-msg">HR Manager will contact you on Telegram.<br>Check your email for
+                            updates.</div>
+                        <a href="/" class="btn btn-primary" style="margin-top:24px;">← Back to Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const COMMITTEES = [
+            { name: 'Global Warming', emoji: '🔥' },
+            { name: 'Water Issues', emoji: '💧' },
+            { name: 'Deforestation', emoji: '🌳' },
+            { name: 'Air Pollution', emoji: '🏭' },
+            { name: 'Soil Pollution', emoji: '🌾' },
+        ];
+        const committeePrefs = {};
+        let currentStep = 1;
+
+        // Init preference matrix
+        const matrix = document.getElementById('pref-matrix');
+        COMMITTEES.forEach(c => {
+            committeePrefs[c.name] = 0;
+            const row = document.createElement('div');
+            row.className = 'pref-row';
+            row.innerHTML = `
+            <span style="font-size:1.25rem;">${c.emoji}</span>
+            <span class="pref-label">${c.name}</span>
+            <div class="pref-stars" data-committee="${c.name}">
+                ${[1, 2, 3, 4, 5].map(n => `<button type="button" data-val="${n}">${n}</button>`).join('')}
+            </div>
+        `;
+            matrix.appendChild(row);
+        });
+
+        // Rating clicks
+        matrix.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-val]');
+            if (!btn) return;
+            const stars = btn.closest('.pref-stars');
+            const committee = stars.dataset.committee;
+            const val = parseInt(btn.dataset.val);
+            committeePrefs[committee] = val;
+            stars.querySelectorAll('button').forEach(b => {
+                b.classList.toggle('selected', parseInt(b.dataset.val) <= val);
+            });
+        });
+
+        // Role toggle (conditionally show delegate/chair fields)
+        document.querySelectorAll('input[name="role_type"]').forEach(r => {
+            r.addEventListener('change', () => {
+                const isChair = r.value === 'chair' && r.checked;
+                document.getElementById('delegate-fields').style.display = isChair ? 'none' : 'block';
+                document.getElementById('chair-fields').style.display = isChair ? 'block' : 'none';
+                document.getElementById('step3-title').textContent = isChair ? 'Chair / Moderator Application' : 'Delegate Experience';
+            });
+        });
+
+        // Age validation
+        document.getElementById('f-dob').addEventListener('change', function () {
+            const dob = new Date(this.value);
+            const today = new Date();
+            let age = today.getFullYear() - dob.getFullYear();
+            const m = today.getMonth() - dob.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+            document.getElementById('age-error').classList.toggle('visible', age > 18);
+        });
+
+        // Tashkent warning
+        document.getElementById('f-tashkent').addEventListener('change', function () {
+            document.getElementById('tashkent-warning').classList.toggle('visible', this.value === '0');
+        });
+
+        // Step navigation
+        function showStep(n) {
+            document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+            document.getElementById(`step-${n}`).classList.add('active');
+            document.querySelectorAll('.step-dot').forEach(d => {
+                const s = parseInt(d.dataset.step);
+                d.className = 'step-dot' + (s < n ? ' done' : s === n ? ' active' : '');
+            });
+            currentStep = n;
+        }
+
+        function nextStep(n) {
+            // Validate current step
+            if (currentStep === 1) {
+                const name = document.getElementById('f-name').value.trim();
+                const grade = document.getElementById('f-grade').value.trim();
+                const email = document.getElementById('f-email').value.trim();
+                const telegram = document.getElementById('f-telegram').value.trim();
+                const dob = document.getElementById('f-dob').value;
+                if (!name || !grade || !email || !telegram || !dob) { alert('Please fill in all required fields.'); return; }
+                if (document.getElementById('age-error').classList.contains('visible')) { alert('Age restriction: must be 18 or under.'); return; }
+                // Telegram validation
+                if (telegram && !telegram.startsWith('@') && !telegram.startsWith('+')) {
+                    alert('Telegram username must start with @ or phone with +'); return;
+                }
+            }
+            showStep(n);
+        }
+
+        function prevStep(n) { showStep(n); }
+
+        // Submit
+        document.getElementById('apply-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btn-submit');
+            const errEl = document.getElementById('submit-error');
+            errEl.style.display = 'none';
+
+            if (!document.getElementById('f-commitment').checked) {
+                errEl.textContent = 'Please confirm your attendance commitment.';
+                errEl.style.display = 'block'; return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '⏳ Submitting...';
+
+            const roleType = document.querySelector('input[name="role_type"]:checked').value;
+            const dietary = document.querySelector('input[name="dietary"]:checked').value;
+
+            const payload = {
+                full_name: document.getElementById('f-name').value.trim(),
+                grade: document.getElementById('f-grade').value.trim(),
+                email: document.getElementById('f-email').value.trim(),
+                telegram: document.getElementById('f-telegram').value.trim(),
+                dietary,
+                dob: document.getElementById('f-dob').value,
+                city_tashkent: document.getElementById('f-tashkent').value === '1',
+                attendance_prob: document.getElementById('f-attendance').value,
+                role_type: roleType,
+                preferences: document.getElementById('f-preferences')?.value || '',
+                experience: document.getElementById('f-experience')?.value || '',
+                tech_skills: document.getElementById('f-techskills')?.value || '',
+                motivation_country: document.getElementById('f-motivation-country')?.value || '',
+                motivation_cop: document.getElementById('f-motivation-cop')?.value || '',
+                chair_experience: document.getElementById('f-chair-exp')?.value || '',
+                chair_motivation: document.getElementById('f-chair-motivation')?.value || '',
+                committee_prefs: committeePrefs,
+                questions: document.getElementById('f-questions')?.value || '',
+                commitment: document.getElementById('f-commitment').checked,
+            };
+
+            try {
+                const res = await fetch('/api/applications', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    errEl.textContent = data.error || 'Submission failed.';
+                    errEl.style.display = 'block';
+                    btn.disabled = false; btn.textContent = '📝 Submit Application';
+                    return;
+                }
+                // Success
+                document.getElementById('apply-form').style.display = 'none';
+                document.querySelector('.step-progress').style.display = 'none';
+                document.getElementById('success-screen').style.display = 'block';
+            } catch (err) {
+                errEl.textContent = 'Connection error. Please try again.';
+                errEl.style.display = 'block';
+                btn.disabled = false; btn.textContent = '📝 Submit Application';
+            }
+        });
+    </script>
+</body>
+
+</html>

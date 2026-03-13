@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Chair Floor Control — Paperless COP Platform">
+    <title>Chair — Paperless COP v3</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪑</text></svg>">
+</head>
+
+<body>
+    <div class="bg-grid"></div>
+    <div class="page-wrapper">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-inner">
+                <div class="header-brand">
+                    <span class="header-logo">🪑</span>
+                    <div>
+                        <div class="header-title">Paperless COP</div>
+                        <div class="header-subtitle" id="chair-subtitle">Floor Control</div>
+                    </div>
+                </div>
+                <div class="header-user">
+                    <span class="header-flag" id="header-flag">🪑</span>
+                    <div>
+                        <div class="header-country" id="header-country">Chair</div>
+                        <div class="header-role" id="header-role">Committee Chair</div>
+                    </div>
+                    <button class="btn btn-sm btn-secondary" id="btn-logout" title="Logout">↩️</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- BROADCAST BANNER -->
+        <div class="broadcast-banner hidden" id="broadcast-banner">
+            <div class="broadcast-scroll"><span id="broadcast-text"></span></div>
+        </div>
+
+        <!-- PHASE CONTROL BAR -->
+        <div class="phase-bar" id="phase-control-bar">
+            <span class="phase-label">CONFERENCE PHASE:</span>
+            <div class="phase-btns-small" id="phase-btns">
+                <button class="phase-btn-sm" data-phase="1"><span>1</span><strong>Onboarding</strong></button>
+                <button class="phase-btn-sm" data-phase="2"><span>2</span><strong>Opening</strong></button>
+                <button class="phase-btn-sm" data-phase="3"><span>3</span><strong>Negotiation</strong></button>
+                <button class="phase-btn-sm" data-phase="4"><span>4</span><strong>Final Plenary</strong></button>
+            </div>
+        </div>
+
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="speakers">
+                <span class="tab-icon">🎤</span><span>Floor Control</span>
+            </button>
+            <button class="tab-btn" data-tab="amendments">
+                <span class="tab-icon">📋</span><span>Amendments</span>
+            </button>
+            <button class="tab-btn" data-tab="resolutions">
+                <span class="tab-icon">📝</span><span>Resolutions</span>
+            </button>
+            <button class="tab-btn" data-tab="voting">
+                <span class="tab-icon">🗳️</span><span>Voting</span>
+            </button>
+            <button class="tab-btn" data-tab="coalitions">
+                <span class="tab-icon">🤝</span><span>Coalitions</span>
+            </button>
+            <button class="tab-btn" data-tab="awards">
+                <span class="tab-icon">🏆</span><span>Awards</span>
+            </button>
+            <button class="tab-btn" data-tab="chat">
+                <span class="tab-icon">💬</span><span>Mutirão Chat</span>
+            </button>
+        </nav>
+
+        <main class="container">
+
+            <!-- FLOOR CONTROL TAB -->
+            <section class="tab-content active" id="tab-speakers">
+                <div class="section-header">
+                    <h2 class="section-title">🎤 Floor Control</h2>
+                    <div class="flex gap-sm">
+                        <button class="btn btn-amber gavel-btn" id="btn-gavel" title="Strike the Gavel">🔨
+                            Gavel</button>
+                        <span class="badge badge-green" id="speakers-count">0 in queue</span>
+                    </div>
+                </div>
+
+                <!-- Digital ID Card for Chair -->
+                <div class="glass-card p-lg mb-lg">
+                    <div class="grid-2" style="font-size:0.875rem;">
+                        <div>
+                            <div class="text-muted"
+                                style="font-size:0.6875rem;text-transform:uppercase;letter-spacing:0.1em;">Chair Name
+                            </div>
+                            <div class="mt-sm"><strong><span id="profile-flag">🪑</span> <span
+                                        id="profile-name"></span></strong></div>
+                        </div>
+                        <div>
+                            <div class="text-muted"
+                                style="font-size:0.6875rem;text-transform:uppercase;letter-spacing:0.1em;">Bloc (Room
+                                Number)</div>
+                            <div class="mt-sm"><strong id="profile-bloc"></strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SPEAKER TIMER -->
+                <div class="glass-card-static timer-panel mb-lg">
+                    <div class="timer-display">
+                        <div class="timer-value" id="timer-display">1:30</div>
+                        <div class="timer-label" id="timer-speaker-label">No speaker active</div>
+                    </div>
+                    <!-- Manual time entry -->
+                    <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin:12px 0 4px;">
+                        <label style="font-size:0.75rem;color:var(--text-muted);">Set Time:</label>
+                        <input type="text" id="timer-manual-input" value="1:30" placeholder="M:SS"
+                            style="width:70px;text-align:center;font-size:0.9375rem;font-weight:700;background:rgba(82,184,122,0.1);border:1px solid rgba(82,184,122,0.3);border-radius:8px;color:#e8f5ec;padding:6px 10px;outline:none;">
+                    </div>
+                    <div class="timer-controls">
+                        <button class="btn btn-success btn-sm" id="btn-timer-start">▶ Start</button>
+                        <button class="btn btn-secondary btn-sm" id="btn-timer-stop">⏸ Pause</button>
+                        <button class="btn btn-danger btn-sm" id="btn-timer-reset">⏹ Reset</button>
+                        <label class="toggle-label" style="font-size:0.75rem;color:var(--text-muted);">
+                            <input type="checkbox" id="toggle-auto-next" checked> Auto-Next
+                        </label>
+                        <label class="toggle-label" style="font-size:0.75rem;color:var(--text-muted);">
+                            <input type="checkbox" id="toggle-always-start-from"> Always Start From
+                        </label>
+                    </div>
+                    <div class="timer-bar-wrapper mt-md">
+                        <div class="timer-bar" id="timer-bar" style="width:100%"></div>
+                    </div>
+                </div>
+
+                <!-- ADD SPEAKER -->
+                <div class="glass-card-static control-panel mb-lg">
+                    <h4 class="mb-md">Add Speaker</h4>
+                    <div class="control-row">
+                        <select class="form-select" id="speaker-country-select" style="flex:1;">
+                            <option value="">Select Country...</option>
+                        </select>
+                        <input type="text" class="form-input" id="speaker-topic" placeholder="Topic" style="flex:1;">
+                        <button class="btn btn-primary" id="btn-add-speaker">+ Add</button>
+                    </div>
+                </div>
+
+                <!-- SPEAKERS LIST -->
+                <div id="speakers-list"></div>
+
+                <!-- NEED HELP FOOTER (Floor Control limit) -->
+                <div class="glass-card p-lg support-card" style="margin-top: 32px">
+                    <h3>🛠️ Need Help?</h3>
+                    <p class="text-secondary mt-sm" style="font-size:0.875rem;">Contact the Secretariat on the General
+                        Chat or in person.</p>
+                    <button class="btn btn-primary btn-sm mt-md" onclick="openModal('modal-call-manager')">🚨 Call a
+                        Manager</button>
+                </div>
+            </section>
+
+            <!-- AMENDMENTS TAB -->
+            <section class="tab-content" id="tab-amendments">
+                <div class="section-header">
+                    <h2 class="section-title">📋 Amendment Review Queue</h2>
+                    <span class="badge badge-amber" id="pending-count">0 pending</span>
+                </div>
+                <div id="review-queue">
+                    <div class="spinner"></div>
+                </div>
+            </section>
+
+            <section class="tab-content" id="tab-resolutions">
+                <div class="section-header">
+                    <h2 class="section-title">📝 Committee Resolutions</h2>
+                </div>
+                <div id="resolutions-list">
+                    <div class="spinner"></div>
+                </div>
+                <!-- Resolution detail view with heatmap + amendments -->
+                <div id="resolution-detail-view" class="hidden">
+                    <button class="btn btn-sm btn-secondary mb-md" id="btn-back-to-list-res">← Back to list</button>
+                    <h3 id="detail-title" class="mb-md"></h3>
+                    <div id="detail-meta" class="mb-md"></div>
+                    <!-- Consensus Heatmap Bar -->
+                    <div id="heatmap-container" class="mb-md">
+                        <div class="heatmap-legend">
+                            <span><i class="dot green"></i> Sustain</span>
+                            <span><i class="dot red"></i> Object</span>
+                            <span><i class="dot gray"></i> No Response</span>
+                        </div>
+                        <div class="heatmap-bar" id="heatmap-bar-res"></div>
+                    </div>
+                    <div class="drafting-layout">
+                        <div style="flex:1;">
+                            <div id="resolution-paragraphs" class="resolution-content"></div>
+                            <div id="detail-sponsors" class="sponsors-list mt-md"></div>
+                        </div>
+                        <!-- Amendment Sidebar (View Only for Chair in this tab, or they can use Amendments tab) -->
+                        <div class="amendment-sidebar" style="width:300px; margin-left:20px;">
+                            <div class="amendment-sidebar-header">
+                                <span>📋 Amendments</span>
+                                <span class="badge badge-blue" id="amendment-count-res">0</span>
+                            </div>
+                            <div class="amendment-list" id="amendment-list-res"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VOTING TAB -->
+            <section class="tab-content" id="tab-voting">
+                <div class="section-header">
+                    <h2 class="section-title">🗳️ Voting Control</h2>
+                    <div class="flex gap-sm">
+                        <button class="btn btn-primary btn-sm" id="btn-toggle-voting">Start / Stop Voting</button>
+                    </div>
+                </div>
+                <div id="voting-control-list">
+                    <div class="spinner"></div>
+                </div>
+            </section>
+
+            <!-- COALITIONS TAB -->
+            <section class="tab-content" id="tab-coalitions">
+                <div class="section-header">
+                    <h2 class="section-title">🤝 Coalition Formation Requests</h2>
+                </div>
+                <div id="coalition-requests-list">
+                    <div class="spinner"></div>
+                </div>
+            </section>
+
+            <!-- AWARDS TAB -->
+            <section class="tab-content" id="tab-awards">
+                <div class="section-header">
+                    <h2 class="section-title">🏆 Committee Awards</h2>
+                    <button class="btn btn-amber" id="btn-new-award-chair">+ New Award</button>
+                </div>
+                <div id="awards-chair-list">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🏆</div>
+                        <div class="empty-state-text">No awards yet. Create one for your delegates!</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHAT TAB -->
+            <section class="tab-content" id="tab-chat">
+                <div class="section-header">
+                    <h2 class="section-title">💬 Mutirão Chat</h2>
+                </div>
+                <div class="chat-wrapper">
+                    <div class="chat-channels-horizontal" id="chat-channels"></div>
+                    <div class="chat-main">
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="empty-state">
+                                <div class="empty-state-icon">💬</div>
+                                <div class="empty-state-text">Select a channel to begin</div>
+                            </div>
+                        </div>
+                        <div class="chat-input-bar">
+                            <input type="text" class="form-input" id="chat-input" placeholder="Type a message..."
+                                disabled>
+                            <button class="btn btn-primary" id="chat-send" disabled>Send</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div> <!-- Close page-wrapper -->
+
+    <!-- CHAIR AWARD MODAL -->
+    <div class="modal-overlay" id="modal-award-chair">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>🏆 New Award</h3>
+                <button class="modal-close" onclick="closeModal('modal-award-chair')">✕</button>
+            </div>
+            <form id="award-form-chair" class="login-form">
+                <div class="form-group">
+                    <label class="form-label">Committee</label>
+                    <input type="text" class="form-input" id="award-committee-chair" readonly
+                        style="background:rgba(255,255,255,0.05);color:#9cb8a8;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category *</label>
+                    <select class="form-select" id="award-category-chair" required>
+                        <option value="Best Delegate">Best Delegate</option>
+                        <option value="Best Eco-Solution">Best Eco-Solution</option>
+                        <option value="Best Position Paper">Best Position Paper</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Winner (Delegate) *</label>
+                    <select class="form-select" id="award-winner-chair" required>
+                        <option value="">— Select Winner —</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="award-name-chair" readonly
+                        style="background:rgba(255,255,255,0.05);color:#9cb8a8;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Notes (Optional)</label>
+                    <input type="text" class="form-input" id="award-notes-chair" placeholder="Recognition notes">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Certificate (Optional)</label>
+                    <input type="file" class="form-input" id="award-certificate-chair" accept="image/*,application/pdf"
+                        style="padding:8px;">
+                </div>
+                <button type="submit" class="btn btn-amber btn-block">Create Award</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SUPPORT TICKET MODAL -->
+    <div class="modal-overlay" id="modal-call-manager">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>🆘 Support Request</h3>
+                <button class="modal-close" onclick="closeModal('modal-call-manager')">✕</button>
+            </div>
+            <form id="support-form" class="login-form">
+                <div class="form-group">
+                    <label class="form-label">Issue Category *</label>
+                    <select class="form-select" id="support-category" required>
+                        <option value="Technical Issue">💻 Technical Issue</option>
+                        <option value="Procedure Question">🗳️ Procedure Question</option>
+                        <option value="Conflict/Mediation">🤝 Conflict/Mediation</option>
+                        <option value="Technical/App Support">📱 Technical/App Support</option>
+                        <option value="Medical/Urgent">🆘 Medical/Urgent</option>
+                        <option value="Other">❓ Other</option>
+                    </select>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Room / Bloc</label>
+                        <input type="text" class="form-input" id="support-room" readonly
+                            style="background:rgba(255,255,255,0.05);">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Table Number *</label>
+                        <input type="text" class="form-input" id="support-table" placeholder="e.g. T-12" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Describe the issue *</label>
+                    <textarea class="form-textarea" id="support-description" rows="4"
+                        placeholder="Briefly describe what you need help with..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Send Support Request</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/chair.js"></script>
+</body>
+
+</html>

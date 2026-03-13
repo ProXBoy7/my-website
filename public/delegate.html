@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Delegate Dashboard — Paperless COP Negotiation Platform">
+    <title>Delegate Dashboard — Paperless COP</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+</head>
+
+<body>
+    <div class="bg-grid"></div>
+    <div class="page-wrapper">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-inner">
+                <div class="header-brand">
+                    <span class="header-logo">🌿</span>
+                    <div>
+                        <div class="header-title">Paperless COP</div>
+                        <div class="header-subtitle">Delegate Dashboard</div>
+                    </div>
+                </div>
+                <div class="header-user">
+                    <span class="header-flag" id="header-flag">🏳️</span>
+                    <div>
+                        <div class="header-country" id="header-country">Loading...</div>
+                        <div class="header-role" id="header-role">Delegate</div>
+                    </div>
+                    <button class="btn btn-sm btn-secondary" id="btn-logout" title="Logout">↩️</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- BROADCAST BANNER -->
+        <div class="broadcast-banner hidden" id="broadcast-banner">
+            <div class="broadcast-scroll"><span id="broadcast-text"></span></div>
+        </div>
+
+        <!-- PHASE BAR -->
+        <div class="phase-bar" id="phase-bar">
+            <div class="phase-dot" id="pdot-1"></div>
+            <div class="phase-dot" id="pdot-2"></div>
+            <div class="phase-dot" id="pdot-3"></div>
+            <div class="phase-dot" id="pdot-4"></div>
+            <span class="phase-label">Phase</span>
+            <span class="phase-name" id="phase-name">Loading...</span>
+        </div>
+
+        <!-- TAB NAVIGATION -->
+        <nav class="tab-nav" id="tab-nav">
+            <button class="tab-btn active" data-tab="briefings">
+                <span class="tab-icon">📋</span><span>Briefings</span>
+            </button>
+            <button class="tab-btn" data-tab="speakers">
+                <span class="tab-icon">🎤</span><span>Speakers</span>
+            </button>
+            <button class="tab-btn" data-tab="chat">
+                <span class="tab-icon">💬</span><span>Mutirão</span>
+            </button>
+            <button class="tab-btn" data-tab="drafting">
+                <span class="tab-icon">📝</span><span>Drafting</span>
+            </button>
+            <button class="tab-btn" data-tab="voting">
+                <span class="tab-icon">🗳️</span><span>Voting</span>
+            </button>
+            <button class="tab-btn" data-tab="roadmap">
+                <span class="tab-icon">🗺️</span><span>Roadmap</span>
+            </button>
+            <button class="tab-btn" data-tab="carbon">
+                <span class="tab-icon">🌱</span><span>Impact</span>
+            </button>
+            <button class="tab-btn" data-tab="coalitions">
+                <span class="tab-icon">🤝</span><span>Coalitions</span>
+            </button>
+        </nav>
+
+        <!-- TAB CONTENT -->
+        <main class="container">
+
+            <!-- BRIEFINGS TAB -->
+            <section class="tab-content active" id="tab-briefings">
+                <div class="section-header">
+                    <h2 class="section-title">📋 Conference Briefings & Eco-Pack</h2>
+                </div>
+                <div class="grid-2 mb-lg">
+                    <div class="glass-card p-lg">
+                        <h3>🎤 Keynote Materials</h3>
+                        <p class="text-secondary" style="font-size:0.875rem;margin-top:8px;">Opening ceremony
+                            presentations and keynote briefing documents for the COP simulation.</p>
+                        <span class="badge badge-green mt-md">Available</span>
+                    </div>
+                    <div class="glass-card p-lg">
+                        <h3>🌡️ Global Stocktake</h3>
+                        <p class="text-secondary" style="font-size:0.875rem;margin-top:8px;">Current state of global
+                            climate commitments, NDC progress reports, and gap analysis.</p>
+                        <span class="badge badge-green mt-md">Available</span>
+                    </div>
+                </div>
+                <h3 class="mb-md">📦 Digital Eco-Pack</h3>
+                <div id="documents-list"></div>
+                <div class="glass-card p-lg mt-lg">
+                    <h3>🪪 Your Digital ID</h3>
+                    <div class="grid-2 mt-md" style="font-size:0.875rem;">
+                        <div>
+                            <div class="text-muted"
+                                style="font-size:0.6875rem;text-transform:uppercase;letter-spacing:0.1em;">Country</div>
+                            <div class="mt-sm"><strong><span id="profile-flag"></span> <span
+                                        id="profile-name"></span></strong></div>
+                        </div>
+                        <div>
+                            <div class="text-muted"
+                                style="font-size:0.6875rem;text-transform:uppercase;letter-spacing:0.1em;">Bloc (Room
+                                Number)</div>
+                            <div class="mt-sm"><strong id="profile-bloc"></strong></div>
+                        </div>
+                        <div>
+                            <div class="text-muted"
+                                style="font-size:0.6875rem;text-transform:uppercase;letter-spacing:0.1em;">Committee
+                            </div>
+                            <div class="mt-sm"><strong id="profile-committee"></strong></div>
+                        </div>
+                        <div>
+                            <div class="text-muted"
+                                style="font-size:0.6875rem;text-transform:uppercase;letter-spacing:0.1em;">Role</div>
+                            <div class="mt-sm"><strong id="profile-role"></strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Media Gallery -->
+                <h3 class="mt-lg mb-md">📸 Key Moments</h3>
+                <div id="media-gallery" class="mb-lg"></div>
+
+                <!-- Call a Manager -->
+                <div class="glass-card p-lg mt-lg support-card">
+                    <h3>🛠️ Need Help?</h3>
+                    <p class="text-secondary mt-sm" style="font-size:0.875rem;">Experiencing a technical issue or need
+                        assistance?</p>
+                    <button class="btn btn-amber btn-sm mt-md" id="btn-call-manager">📞 Call a Manager</button>
+                </div>
+            </section>
+
+            <!-- SPEAKERS TAB -->
+            <section class="tab-content" id="tab-speakers">
+                <div class="section-header">
+                    <h2 class="section-title">🎤 Speakers' List</h2>
+                    <span class="badge badge-green" id="speakers-count">0 in queue</span>
+                </div>
+                <div id="speakers-list"></div>
+            </section>
+
+            <!-- CHAT TAB -->
+            <section class="tab-content" id="tab-chat">
+                <div class="section-header">
+                    <h2 class="section-title">💬 Mutirão Chat</h2>
+                </div>
+                <div class="chat-wrapper">
+                    <div class="chat-channels-horizontal" id="chat-channels"></div>
+                    <div class="chat-main">
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="empty-state">
+                                <div class="empty-state-icon">💬</div>
+                                <div class="empty-state-text">Select a channel to begin</div>
+                            </div>
+                        </div>
+                        <div class="chat-input-bar">
+                            <input type="text" class="form-input" id="chat-input" placeholder="Type a message..."
+                                disabled>
+                            <button class="btn btn-primary" id="chat-send" disabled>Send</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DRAFTING TAB (Structured Resolution Builder) -->
+            <section class="tab-content" id="tab-drafting">
+                <div class="section-header">
+                    <h2 class="section-title">📝 Structured Resolution Builder</h2>
+                    <button class="btn btn-primary btn-sm" id="btn-new-resolution">+ New Draft</button>
+                </div>
+                <div id="resolutions-list">
+                    <div class="spinner"></div>
+                </div>
+                <!-- Resolution detail view with heatmap + amendments -->
+                <div id="resolution-detail-view" class="hidden">
+                    <button class="btn btn-sm btn-secondary mb-md" id="btn-back-to-list">← Back to list</button>
+                    <h3 id="detail-title" class="mb-md"></h3>
+                    <div id="detail-meta" class="mb-md"></div>
+                    <!-- Consensus Heatmap Bar -->
+                    <div id="heatmap-container" class="mb-md">
+                        <div class="heatmap-legend">
+                            <span><i class="dot green"></i> Sustain</span>
+                            <span><i class="dot red"></i> Object</span>
+                            <span><i class="dot gray"></i> No Response</span>
+                        </div>
+                        <div class="heatmap-bar" id="heatmap-bar"></div>
+                    </div>
+                    <div class="drafting-layout">
+                        <div>
+                            <!-- Resolution paragraphs with feedback buttons -->
+                            <div id="resolution-paragraphs" class="resolution-content"></div>
+                            <div id="detail-sponsors" class="sponsors-list mt-md"></div>
+                            <div id="detail-actions" class="mt-md"></div>
+                        </div>
+                        <!-- Amendment Sidebar -->
+                        <div class="amendment-sidebar">
+                            <div class="amendment-sidebar-header">
+                                <span>📋 Amendments</span>
+                                <span class="badge badge-blue" id="amendment-count">0</span>
+                            </div>
+                            <div class="amendment-list" id="amendment-list"></div>
+                            <div class="amendment-form">
+                                <select class="form-select" id="amend-type">
+                                    <option value="addition">➕ Addition</option>
+                                    <option value="deletion">➖ Deletion</option>
+                                    <option value="replacement">🔄 Replacement</option>
+                                </select>
+                                <input type="number" class="form-input" id="amend-line" placeholder="Line number"
+                                    min="1">
+                                <textarea class="form-textarea" id="amend-text" rows="3"
+                                    placeholder="Proposed text..."></textarea>
+                                <button class="btn btn-primary btn-sm w-full" id="btn-submit-amendment">Submit
+                                    Amendment</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VOTING TAB -->
+            <section class="tab-content" id="tab-voting">
+                <div class="section-header">
+                    <h2 class="section-title">🗳️ Final Plenary Voting</h2>
+                </div>
+                <div id="voting-list">
+                    <div class="spinner"></div>
+                </div>
+            </section>
+
+            <!-- ROADMAP TAB -->
+            <section class="tab-content" id="tab-roadmap">
+                <div class="section-header">
+                    <h2 class="section-title">🗺️ School Climate Roadmap</h2>
+                </div>
+                <div id="roadmap-list">
+                    <div class="spinner"></div>
+                </div>
+                <h3 class="mt-lg mb-md">🏆 Awards</h3>
+                <div id="awards-list"></div>
+            </section>
+
+            <!-- COALITION TAB -->
+            <section class="tab-content" id="tab-coalitions">
+                <div class="section-header">
+                    <h2 class="section-title">🤝 Coalitions & Groups</h2>
+                    <button class="btn btn-primary btn-sm" id="btn-create-coalition">+ Create Coalition</button>
+                </div>
+
+                <div id="coalition-dashboard" class="hidden">
+                    <div class="coalition-grid">
+                        <!-- Sidebar: Members, Invites, Requests -->
+                        <div class="coalition-sidebar">
+                            <div class="glass-card p-lg mb-md">
+                                <h3 id="co-name" class="text-accent">Coalition Name</h3>
+                                <p class="text-secondary mt-sm" id="co-purpose" style="font-size:0.875rem;"></p>
+                                <div class="mt-md">
+                                    <span class="badge badge-blue" id="co-status">Status: Pending</span>
+                                </div>
+                            </div>
+
+                            <div id="leader-controls" class="hidden">
+                                <div class="glass-card p-md mb-md">
+                                    <h4 class="mb-sm">➕ Invite Countries</h4>
+                                    <div class="flex gap-sm">
+                                        <select id="invite-country-select" class="form-select flex-1">
+                                            <option value="">Select country...</option>
+                                        </select>
+                                        <button id="btn-invite-send" class="btn btn-primary btn-sm">Invite</button>
+                                    </div>
+                                </div>
+
+                                <div class="glass-card p-md mb-md">
+                                    <h4 class="mb-sm">📥 Requests to Join</h4>
+                                    <div id="co-requests-list" class="max-h-200 overflow-y">
+                                        <!-- Request items -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="glass-card p-md">
+                                <h3>📋 Group Progress</h3>
+                                <div class="mt-md" id="co-members-list">
+                                    <!-- Members + Tick status -->
+                                </div>
+                                <button class="btn btn-sm btn-danger btn-block mt-lg hidden"
+                                    id="btn-delete-coalition">Delete Coalition</button>
+                            </div>
+                        </div>
+
+                        <!-- Main Content: Chat & Resolution -->
+                        <div class="coalition-main">
+                            <!-- BIG Chat Box -->
+                            <div class="glass-card p-0 flex-col mb-md" style="height: 500px;">
+                                <div class="p-md border-b flex-between">
+                                    <h4 style="margin:0;">💬 Coalition Chat</h4>
+                                    <span class="badge badge-green" id="chat-status-indicator">Online</span>
+                                </div>
+                                <div id="co-chat-messages" class="chat-messages p-md"
+                                    style="flex:1; overflow-y:auto; background: rgba(0,0,0,0.1);">
+                                </div>
+                                <div class="chat-input-bar p-sm bg-glass-light">
+                                    <input type="text" id="co-chat-input" class="form-input"
+                                        placeholder="Message coalition...">
+                                    <button id="co-chat-send" class="btn btn-primary btn-sm">Sent</button>
+                                </div>
+                            </div>
+
+                            <!-- WIDE Resolution Box -->
+                            <div class="glass-card p-lg">
+                                <div class="flex-between mb-md">
+                                    <h3 id="res-type-label">Your Resolution</h3>
+                                    <div class="flex gap-sm">
+                                        <button class="btn btn-secondary btn-sm" id="btn-save-co-res">Save
+                                            Draft</button>
+                                        <button class="btn btn-primary btn-sm" id="btn-submit-co-res">Submit to
+                                            Chair</button>
+                                    </div>
+                                </div>
+                                <p class="text-secondary mb-md" id="res-desc">Synthesis your contribution.</p>
+                                <textarea id="co-res-editor" class="form-textarea"
+                                    style="height: 400px; font-family: 'Courier New', monospace; font-size: 1rem; line-height: 1.6;"
+                                    placeholder="Write the resolution paper here..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="coalition-browse">
+                    <h3 class="mb-md">Available Coalitions</h3>
+                    <div id="coalition-list" class="grid-2">
+                        <!-- Coalitions to join -->
+                    </div>
+                </div>
+
+                <!-- Create Coalition Modal -->
+                <div class="modal-overlay" id="modal-create-coalition">
+                    <div class="modal">
+                        <div class="modal-header">
+                            <h3>🤝 Create a Coalition</h3>
+                            <button class="modal-close" onclick="closeModal('modal-create-coalition')">✕</button>
+                        </div>
+                        <form id="create-coalition-form" class="p-md">
+                            <div class="form-group">
+                                <label class="form-label">Coalition Name</label>
+                                <input type="text" id="new-co-name" class="form-input" required
+                                    placeholder="e.g. Neutrality Alliance">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Main Purpose</label>
+                                <textarea id="new-co-purpose" class="form-textarea" rows="3" required
+                                    placeholder="Describe what the group wants to achieve..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Select Co-Leaders</label>
+                                <div id="co-leader-select" class="glass-card p-sm mt-sm"
+                                    style="max-height:150px; overflow-y:auto;">
+                                    <!-- List of delegates in committee -->
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Send for Approval</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- IMPACT / CARBON COUNTER TAB -->
+            <section class="tab-content" id="tab-carbon">
+                <div class="section-header">
+                    <h2 class="section-title">🌱 Sustainability Impact</h2>
+                </div>
+                <div class="grid-2 mb-lg">
+                    <!-- Paper Saved -->
+                    <div class="glass-card p-lg text-center">
+                        <div style="font-size:3rem;margin-bottom:8px;">📄</div>
+                        <div style="font-size:2rem;font-weight:700;color:#e8f5ec;margin-bottom:4px;" id="carbon-sheets">
+                            0</div>
+                        <div style="font-size:0.875rem;color:#52b87a;font-weight:600;">Sheets of Paper Saved</div>
+                        <div class="text-secondary mt-sm" style="font-size:0.75rem;">By using the Paperless COP Platform
+                        </div>
+                    </div>
+                    <!-- Trees Equivalent -->
+                    <div class="glass-card p-lg text-center">
+                        <div style="font-size:3rem;margin-bottom:8px;">🌳</div>
+                        <div style="font-size:2rem;font-weight:700;color:#e8f5ec;margin-bottom:4px;" id="carbon-trees">
+                            0.00</div>
+                        <div style="font-size:0.875rem;color:#52b87a;font-weight:600;">Trees Equivalent</div>
+                        <div class="text-secondary mt-sm" style="font-size:0.75rem;">Preserved from logging</div>
+                    </div>
+                    <!-- CO2 Reduced -->
+                    <div class="glass-card p-lg text-center">
+                        <div style="font-size:3rem;margin-bottom:8px;">🌬️</div>
+                        <div style="font-size:2rem;font-weight:700;color:#e8f5ec;margin-bottom:4px;">
+                            <span id="carbon-co2">0.00</span> <span style="font-size:1.25rem;">kg</span>
+                        </div>
+                        <div style="font-size:0.875rem;color:#52b87a;font-weight:600;">CO₂ Emissions Prevented</div>
+                        <div class="text-secondary mt-sm" style="font-size:0.75rem;">From manufacturing and transport
+                        </div>
+                    </div>
+                    <!-- Digital Footprint -->
+                    <div class="glass-card p-lg text-center" style="border:1px solid rgba(245,158,11,0.2);">
+                        <div style="font-size:3rem;margin-bottom:8px;">⚡</div>
+                        <div style="font-size:2rem;font-weight:700;color:#f59e0b;margin-bottom:4px;" id="energy-cost">0
+                            kg CO₂</div>
+                        <div style="font-size:0.875rem;color:#f59e0b;font-weight:600;">Digital Footprint</div>
+                        <div class="text-secondary mt-sm" style="font-size:0.75rem;">Server and network energy estimate
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temperature Gauge -->
+                <div class="glass-card p-lg text-center mt-lg" style="max-width:400px;margin:0 auto;">
+                    <h3 style="margin-bottom:16px;">Global Temperature Projection</h3>
+                    <div style="position:relative; width:260px; height:140px; margin:0 auto; overflow:hidden;">
+                        <!-- Semi-circle track -->
+                        <svg viewBox="0 0 260 140" style="width:100%;height:100%;">
+                            <!-- Background curve -->
+                            <path d="M 20 130 A 110 110 0 0 1 240 130" fill="none" stroke="rgba(255,255,255,0.1)"
+                                stroke-width="20" stroke-linecap="round" />
+                            <!-- Good zone (green) -->
+                            <path d="M 20 130 A 110 110 0 0 1 100 40" fill="none" stroke="#22c55e" stroke-width="20"
+                                stroke-linecap="round" />
+                            <!-- Warning zone (yellow) -->
+                            <path d="M 100 40 A 110 110 0 0 1 180 40" fill="none" stroke="#f59e0b" stroke-width="20" />
+                            <!-- Danger zone (red) -->
+                            <path d="M 180 40 A 110 110 0 0 1 240 130" fill="none" stroke="#ef4444" stroke-width="20"
+                                stroke-linecap="round" />
+
+                            <!-- Needle -->
+                            <g id="gauge-needle" transform="rotate(-90, 130, 130)"
+                                style="transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);">
+                                <path d="M 125 130 L 130 30 L 135 130 Z" fill="#e8f5ec" />
+                                <circle cx="130" cy="130" r="8" fill="#e8f5ec" />
+                            </g>
+                        </svg>
+                        <div style="position:absolute;bottom:0;left:0;right:0;text-align:center;">
+                            <div id="temp-value" style="font-size:1.75rem;font-weight:700;color:#e8f5ec;">+2.5°C</div>
+                        </div>
+                    </div>
+                    <div id="temp-status" class="mt-sm" style="font-size:0.875rem;">
+                        <span class="dot yellow"></span> Needs action to reach 1.5°C target.
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- NEW RESOLUTION MODAL -->
+    <div class="modal-overlay" id="modal-resolution">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>📝 New Resolution Draft</h3>
+                <button class="modal-close" onclick="closeModal('modal-resolution')">✕</button>
+            </div>
+            <form id="resolution-form" class="login-form">
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-input" id="res-title" required
+                        placeholder="e.g. Resolution on Climate Finance">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Content (Markdown)</label>
+                    <textarea class="form-textarea" id="res-content" rows="10" required
+                        placeholder="Write the resolution text..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tags (comma-separated)</label>
+                    <input type="text" class="form-input" id="res-tags"
+                        placeholder="e.g. mitigation, renewable, net-zero">
+                </div>
+                <div style="display:flex;gap:12px;margin-top:24px;">
+                    <button type="button" class="btn btn-secondary" style="flex:1;" id="btn-save-draft-coalition">Send
+                        to Coalition</button>
+                    <button type="submit" class="btn btn-primary" style="flex:1;" id="btn-publish-committee">Publish
+                        (Committee)</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- OBJECTION MODAL -->
+    <div class="modal-overlay" id="modal-objection">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>❌ Register Objection</h3>
+                <button class="modal-close" onclick="closeModal('modal-objection')">✕</button>
+            </div>
+            <div class="login-form">
+                <p class="text-secondary mb-md" style="font-size:0.875rem;" id="objection-res-name"></p>
+                <label class="form-label">Category</label>
+                <div class="objection-cats" id="objection-cats">
+                    <button class="obj-cat-btn" data-cat="Technical">⚙️ Technical</button>
+                    <button class="obj-cat-btn" data-cat="Financial">💰 Financial</button>
+                    <button class="obj-cat-btn" data-cat="Political">🏛️ Political</button>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Reason</label>
+                    <textarea class="form-textarea" id="objection-reason" rows="4"
+                        placeholder="Explain your objection..."></textarea>
+                </div>
+                <button class="btn btn-danger btn-block" id="btn-confirm-objection">Confirm Objection</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUPPORT TICKET MODAL -->
+    <div class="modal-overlay" id="modal-support">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>🛠️ Call a Manager</h3>
+                <button class="modal-close" onclick="closeModal('modal-support')">✕</button>
+            </div>
+            <div class="login-form">
+                <div class="form-group">
+                    <label class="form-label">Issue Category</label>
+                    <select class="form-select" id="support-category">
+                        <option value="Technical">🖥️ Technical</option>
+                        <option value="Connectivity">📶 Connectivity</option>
+                        <option value="Procedural">📋 Procedural</option>
+                        <option value="Logistics">🏢 Logistics</option>
+                        <option value="Other">❓ Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Table Number (optional)</label>
+                    <input type="text" class="form-input" id="support-table" placeholder="e.g. A3">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Describe the issue</label>
+                    <textarea class="form-textarea" id="support-desc" rows="3"
+                        placeholder="What do you need help with?"></textarea>
+                </div>
+                <button class="btn btn-primary btn-block" id="btn-submit-support">📞 Submit Request</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/delegate.js"></script>
+</body>
+
+</html>
